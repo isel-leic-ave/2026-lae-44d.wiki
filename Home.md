@@ -1,7 +1,7 @@
 # Languages and Managed Runtime 2026
 
-* [Introdução à UC](00-Introduction-to-the-course.md)
+* [Introdução à UC](https://github.com/isel-leic-ave/2026-lae-44d/wiki/00-Introduction-to-the-course)
 
 ## Conteúdo de aula
 
-1. [Introdução à JVM](01-JVM-Introduction.md)
+1. [Introdução à JVM](https://github.com/isel-leic-ave/2026-lae-44d/wiki/01-JVM-Introduction)
