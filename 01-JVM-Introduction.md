@@ -226,3 +226,28 @@ public class App {
         - _**implementation**_: utilizado ao compilar o código-fonte principal ou de teste e ao executar o projeto ou os testes.
             - Estas dependências são adicionadas ao classpath do compilador e da JVM.
         - _**testImplementation**_: apenas necessário para compilar código-fonte de teste e executar testes.
+  
+### Gradle: comandos
+
+- `gradle init`: inicia um projeto interativamente do zero.
+  1. Apresenta diálogo para ter informações do projeto, como: nome, linguagem de programação da aplicação e linguagem usada para a construção do Gradle (DSL).
+  2. Criação da estrutura de pastas do projeto.
+  3. Gera os ficheiros de configuração:
+    - `build.gradle.kts`: ficheiro de configuração com os plugins, repositórios, dependências.
+    - settings.gradle.kts: define o nome do projeto e quais módulos ele possui. 
+    - `gradle.properties`: para configurações de desempenho do Gradle.
+  4. Instala o Gradle Wrapper: `gradlew`
+    - Usar o wrapper garante interoperabilidade.
+
+- Algumas tarefas do Gradle:
+
+| Tarefa (_Task_)          | Descrição                                                                            |
+|:-------------------------|:-------------------------------------------------------------------------------------|
+| **`./gradlew tasks`**    | Lista todas as tarefas disponíveis no projeto, organizadas por categorias.           |
+| **`./gradlew build`**    | Executa o ciclo completo: compila, corre os testes e gera os artefatos (JARs).       |
+| **`./gradlew assemble`** | Compila o código e gera os ficheiros finais (JAR/ZIP), mas não corre os testes.      |
+| **`./gradlew check`**    | Executa todas as tarefas de verificação, principalmente os testes unitários.         |
+| **`./gradlew clean`**    | Apaga a pasta `build/`. Remove todos os ficheiros temporários e compilados.          |
+| **`./gradlew test`**     | Corre especificamente os testes unitários e gera um relatório HTML.                  |
+| **`./gradlew run`**      | Compila e executa a aplicação (disponível quando o plugin `application` está ativo). |
+| **`./gradlew classes`**  | Apenas compila o código-fonte e gera os ficheiros `.class`.                          |
