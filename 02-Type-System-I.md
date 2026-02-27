@@ -60,7 +60,7 @@
     val obj: A = B()
   }
   ```
-  - O exemplo em [week02/java-kotlin-objects/](week02/java-kotlin-objects/) apresenta um programa `Program.kt` que instancia objetos de classes em Java e em Kotlin. 
+  - O exemplo em [week02/java-kotlin-objects/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week02/java-kotlin-objects/) apresenta um programa `Program.kt` que instancia objetos de classes em Java e em Kotlin. 
 
 #### Nomes de Tipos
 
@@ -80,7 +80,7 @@ class Person {}
     pt.isel.Person();
   }
   ```
-  - Exemplo em: [week02/qualified-name/Person.java](week02/qualified-name/Person.java)
+  - Exemplo em: [week02/qualified-name/Person.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week02/qualified-name/Person.java)
 
 ## Membros
 
@@ -104,7 +104,7 @@ class Person {}
   - É um membro do tipo.
 - Em Java, membros são _per-instance_ por omissão.
   - Para torná-los _per-type_, o tipo deve ser precedido pela palavra-chave `static` na declaração do membro.
-- Ver exemplo em [week02/perType-perInstance-methods/App.java](week02/perType-perInstance-methods/App.java).
+- Ver exemplo em [week02/perType-perInstance-methods/App.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week02/perType-perInstance-methods/App.java).
   - Compilação: `javac App.java`
   - Execução: `java App`
   - `perTypeMethod()` é um método declarado como _static_.
@@ -159,7 +159,7 @@ class Person {}
   - Para um campo `static final`, há 2 opções de inicialização:
     - na declaração,
     - num bloco inicializador estático.
-  - O exemplo em [week02/constants/CurrentTime.java](week02/constants/CurrentTime.java) mostra o uso desses casos.
+  - O exemplo em [week02/constants/CurrentTime.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week02/constants/CurrentTime.java) mostra o uso desses casos.
     - Aos campos `created` e `createdStatic` são associados a valores correntes do tempo através de `System.currentTimeMillis()`.
     - No método `main`, adicionalmente, é usado o `Thread.sleep(3000)` para esperar 3 segundos.
       - O objetivo é mostrar que, uma vez que os campos são afetados, eles não são alterados posteriormente, mesmo após os 3s.
