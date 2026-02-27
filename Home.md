@@ -5,3 +5,4 @@
 ## Conteúdo de aula
 
 1. [Introdução à JVM](https://github.com/isel-leic-ave/2026-lae-44d/wiki/01-JVM-Introduction)
+2. [Type System I](https://github.com/isel-leic-ave/2026-lae-44d/wiki/02-Type-System-I.md)
