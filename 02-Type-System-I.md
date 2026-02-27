@@ -159,7 +159,7 @@ class Person {}
   - Para um campo `static final`, há 2 opções de inicialização:
     - na declaração,
     - num bloco inicializador estático.
-  - O exemplo em [week02/constants/CurrentTime.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week02/constants/java/CurrentTime.java) mostra o uso desses casos.
+  - O exemplo em [week02/constants/java/CurrentTime.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week02/constants/java/CurrentTime.java) mostra o uso desses casos.
     - Aos campos `created` e `createdStatic` são associados a valores correntes do tempo através de `System.currentTimeMillis()`.
     - No método `main`, adicionalmente, é usado o `Thread.sleep(3000)` para esperar 3 segundos.
       - O objetivo é mostrar que, uma vez que os campos são afetados, eles não são alterados posteriormente, mesmo após os 3s.
