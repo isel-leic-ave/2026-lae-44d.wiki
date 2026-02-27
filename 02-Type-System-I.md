@@ -164,3 +164,4 @@ class Person {}
     - No método `main`, adicionalmente, é usado o `Thread.sleep(3000)` para esperar 3 segundos.
       - O objetivo é mostrar que, uma vez que os campos são afetados, eles não são alterados posteriormente, mesmo após os 3s.
       - Por isso, os campos são caracterizados como _write-once_.
+
