@@ -40,8 +40,8 @@
   - `volatile`, `synchronized`: contexto de threads (não serão vistos nesta UC);
   - entre alguns poucos outros.
 - Mais um exemplo com modificadores de acesso e modificadores `static` e `final`:
-  - Disponível em: [Account.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week03/modifiers-samples/apps/Account.java)
-  - Teste: [TestAccounts.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week03/modifiers-samples/apps/TestAccounts.java)
+  - Disponível em: [week03/modifiers-samples/Account.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week03/modifiers-samples/apps/Account.java)
+  - Teste: [week03/modifiers-samples/TestAccounts.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week03/modifiers-samples/apps/TestAccounts.java)
 - Compilação no terminal:
   - `javac apps/Account.java`
   - `javac apps/TestAccounts.java`
@@ -78,7 +78,7 @@
 ### Método Construtor por Omissão
 
 Toda a classe tem ao menos um membro que é o método construtor.
-- Considere novamente o seguinte exemplo (ficheiro [`Person.java`](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week03/init-samples/pt/isel/Person.java)):
+- Considere novamente o seguinte exemplo (ficheiro [`week03/init-samples/Person.java`](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week03/init-samples/pt/isel/Person.java)):
   ```java
   package pt.isel;
   class Person {}
@@ -147,7 +147,7 @@ Toda a classe tem ao menos um membro que é o método construtor.
     - Requer que todos os campos estejam alinhados.
 - Compressão de _class_ num cabeçalho de objeto CCPS:
   - 4 bytes ao invés de 8 bytes.
-- Exemplo de saída para a estimativa de tamanho da classe [SavingsAccount.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week03/jol-samples/SavingsAccount.java):
+- Exemplo de saída para a estimativa de tamanho da classe [week03/jol-samples/SavingsAccount.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week03/jol-samples/SavingsAccount.java):
   - Comando para compilar a classe no terminal (a partir de `week03/jol-samples`): `javac SavingsAccount.java`
   - Comando no terminal (a partir de `week03/jol-samples`): `java -cp .:jol-cli-0.9-full.jar org.openjdk.jol.Main estimates SavingsAccount`
   ```text
