@@ -1,5 +1,6 @@
 # Sistema de Tipos (parte II)
 
+- Esta nota de aula cobre o Capítulo 2 do livro base.
 - Na última aula, foram apresentados os campos (_fields_).
   - São os membros de um tipo responsáveis por armazenar dados.
 - Esta aula cobre:
@@ -121,8 +122,9 @@ Toda a classe tem ao menos um membro que é o método construtor.
 
 | Modificador | 	Uso de memória na JVM                                                                                |
 |:------------|:------------------------------------------------------------------------------------------------------|
-| static      | 	O membro é alocado na _Metaspace_. Não pertence a uma instância (_Heap_), mas à definição da classe. |
-| final	      | O membro é alocado na _Heap_. O JIT pode aplicar otimizações na leitura da constante.                 |
+| `static`    | 	O membro é alocado na _Metaspace_. Não pertence a uma instância (_Heap_), mas à definição da classe. |
+| `final`	    | O membro é alocado na _Heap_. O JIT pode aplicar otimizações na leitura da constante.                 |
+| nenhum	     | O membro é alocado na _Heap_.                                                                         |
 
 ### Ferramenta JOL: Java Object Layout
 
