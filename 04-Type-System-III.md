@@ -121,9 +121,9 @@
 ### _Casting_ de tipos referência
 
 - _**Upcast**_: de um tipo derivado para um tipo base (_e.g._, de String para Object). 
-  - É implícita e segura (_safe_).
+  - É **implícita** e **segura** (_safe_).
 - _**Downcast**_: de um tipo base para um tipo derivado (_e.g._, de Object para String).
-  - É explícita (através de _casting_) e verificado em tempo de execução.
+  - É **explícita** (através de _casting_) e **verificado** em tempo de execução.
 
 - Exemplo em Java:
 ```java
@@ -135,15 +135,22 @@ String s2 = (String) obj; // downcast, checked at runtime successfully
 - Exemplo em Kotlin:
 ```kotlin
 val s: String = "ISEL"
-val obj: Any = s // implicit upcast
-val s2: String = obj as String // explicit downcast, checked at runtime
-val n: Int? = obj as? Int // explicit downcast, returns null on failure
+foo(s) // implicit upcast
+
+fun foo(obj: Any) : Int{
+    val s: String= obj as String // explicit downcast, checked at runtime
+    // val n: Int? = obj as? Int // explicit downcast, returns null on failure
+    return s.length
+}
 ```
 
 - Exemplos em Java e Kotlin disponíveis em:  [week03/reference-casting-samples/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week03/reference-casting-samples/)
   - Compilar: 
     - `javac Test.java`
     - `kotlinc Test.kt`
+  - Observar a presença do opcode _checkcast_ no bytecode de cada classe referente ao downcast explícito.
+    - `javap -c Test.class` (Java)
+    - `javap -c TestKt.class` (Kotlin)
 
 #### Tipo _Erasure_ e _checkcast_
 
@@ -159,7 +166,6 @@ val n: Int? = obj as? Int // explicit downcast, returns null on failure
 
 - A JVM usa o opcode `checkcast` para converter o tipo Object para o tipo String (que foi apagado).
 
-
   ```kotlin
   val names = mutableListOf<String>()
   val raw = names as MutableList<Any> // warning unchecked cast
@@ -173,7 +179,6 @@ val n: Int? = obj as? Int // explicit downcast, returns null on failure
 ### Boxing e Unboxing
 
 - _Boxing_: processo de copiar um valor de um tipo primitivo para um objeto de tipo de referência correspondente.
-- A seguir, a relação de um tipo primitivo Java para a sua classe Wrapper correspondente. 
 
 | Tipo primitivo | Classe _wrapper_ |
 |----------------|------------------|
@@ -186,14 +191,14 @@ val n: Int? = obj as? Int // explicit downcast, returns null on failure
 | short          | Short            |
 | double         | Double           |
 
-- Cada classe _wrapper_ tem um método explícito para fazer _boxing_.
+- Cada classe _wrapper_ tem um método explícito para fazer _boxing_ (tipo primitivo -> tipo referência).
   - `static Boolean valueOf(boolean p)`
   - `static Integer valueOf(int p)`
   - `static Double valueOf(double p)`
   - ...
 - _Unboxing_: é o processo inverso, onde um objeto de tipo referência é convertido para um valor do tipo primitivo.
   - Acontece, por exemplo, no caso de uma operação aritmética.
-  - O método explícito de conversão de um objeto de ripo referência para seu respetivo tipo primitivo é:
+  - O método explícito de conversão de um objeto de tipo referência para seu respetivo tipo primitivo é:
     - `boolean booleanValue()`
     - `int intValue()`
     - `double doubleValue()`
@@ -203,7 +208,7 @@ val n: Int? = obj as? Int // explicit downcast, returns null on failure
   - Cenários em que ocorre o _autoboxing_:
     - Quando um valor primitivo é passado como parâmetro para um método que espera um objeto ou uma instância da classe _wrapper_ correspondente. 
     - Quando um valor primitivo é atribuído a uma variável do tipo objeto ou ao _wrapper_ correspondente classe.
-- Exemplos disponíveis em: [week03/boxing-unboxing-samples/](week03/boxing-unboxing-samples/)
+- Exemplos disponíveis em: [week03/boxing-unboxing-samples/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week03/boxing-unboxing-samples/)
   - Em Java e Kotlin.
 
 
