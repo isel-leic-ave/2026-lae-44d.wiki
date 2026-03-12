@@ -29,11 +29,12 @@
             - Métodos abstratos devem ter o modificador `abstract`.
     3) Interfaces não podem definir construtores, mas classes abstratas sim.
 - Exemplo das diferenças entre classe abstrata e interface:
-    - Em Java: [week04/abstract-interface-samples/java/App.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week04/abstract-interface-samples/java/App.java)
-    - Equivalente em Kotlin: [week04/abstract-interface-samples/kotlin/App.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week04/abstract-interface-samples/kotlin/App.kt)
+    - Em Java: [week04/abstract-interface-anonymous-samples/java/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week04/abstract-interface-anonymous-samples/java/)
+    - Equivalente em Kotlin: [week04/abstract-interface-anonymous-samples/kotlin/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week04/abstract-interface-anonymous-samples/kotlin/)
 - Se inspecionarmos os metadados de uma classe abstrata e de uma interface com a ferramenta `javap -p`, temos que:
     - Na classe abstrata há sempre um construtor, mesmo que ele não seja declarado.
     - Na interface não há construtores, os campos são `public static final` e os métodos não _default_ são `public abstract`.
+    - No Kotlin, é criada uma classe com sufixo `$DefaultImpls` para a implementação _default_ do método.
 
 ### Instância de um Tipo Abstrato
 
@@ -76,7 +77,7 @@
     - Métodos que sobrescrevem métodos da classe base são chamados **métodos virtuais**.
 - No exemplo em [week04/virtual-methods-sample/App.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week04/virtual-methods-sample/App.java), o método `print()` é virtual.
 
-## Classes Anónimas
+## Tipos Anónimos
 
 - **Classes anónimas**: classes sem nome são usadas para declarar a classe e instanciar um objeto desta classe ao mesmo tempo.
 - Exemplo em Java (usando a classe abstrata `A` e interface `I` dos exemplos anteriores):
@@ -104,16 +105,19 @@
     }
   }
   ```
+- Exemplos de classes anónimas:
+  - Em Java: [week04/abstract-interface-anonymous-samples/java/App.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week04/abstract-interface-anonymous-samples/java/App.java)
+  - Equivalente em Kotlin: [week04/abstract-interface-anonymous-samples/kotlin/App.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week04/abstract-interface-anonymous-samples/kotlin/App.kt)
 - Em Java, para cada classe anónima, o compilador gera as classes referentes a `ca` e `ci`.
     - `App$1.class`
     - `App$2.class`
     - É o nome da classe onde as classes anónimas são definidas com o sufixo `$` e um número cardinal a começar por 1.
--  Em Kotlin, para cada classe anónima, o compilador gera as classes geradas são:
+-  Em Kotlin, para cada classe anónima, o compilador gera as classes:
   - `AppKt$main$ca$1.class`
   - `AppKt$main$ci$1.class`
-- É similar a Java, mas também inclui o nome da função e das variáveis (constantes, no caso).
+  - É similar a Java, mas o nome também inclui o nome da função e das variáveis (constantes, no caso).
 
-## Classes e Interfaces em Kotlin
+## Tipos em Kotlin
 
 - Da perspetiva da JVM, classes em Kotlin são `public` e `final` por omissão.
   - A palavra-reservada `open` permite a herança da classe removendo o `final`.
@@ -265,10 +269,10 @@ class Rectangle(val width: Int, val height: Int) {
     - Note também os métodos privados criados que implementam as funções:
       - Cada método contém o bytecode da respetiva função lambda/anónima.
       - Eles usam o nome da função concatenado a `$lambda$0`, como em `sum1$lambda$0(int, int)`, por exemplo.
-      - Esses métodos são chamados internamente pela JVM para executar o bytecode da fun
+      - Esses métodos são chamados internamente pela JVM para executar o bytecode da função.
     - Note também que são criados os métodos públicos de acesso correspondentes: `isEven` e `getSum`.
   - Análise do bytecode: 
     - Comando: `javap -c FunctionTypeSamples.class`
     - No construtor, note o uso do opcode `invokedynamic`.
-    - Ele é usado para efetivamente chamar os métodos privados com o bytecode da função.
+    - Ele é usado para efetivamente chamar os métodos privados (com sufixo `$lambda$0`) com o bytecode da função.
   
