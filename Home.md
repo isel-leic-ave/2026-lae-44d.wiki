@@ -9,3 +9,4 @@
 3. [Type System II](https://github.com/isel-leic-ave/2026-lae-44d/wiki/03-Type-System-II)
 4. [Type System III](https://github.com/isel-leic-ave/2026-lae-44d/wiki/04-Type-System-III)
 5. [Type System IV](https://github.com/isel-leic-ave/2026-lae-44d/wiki/05-Type-System-IV)
+6. [Introduction to Reflection](https://github.com/isel-leic-ave/2026-lae-44d/wiki/06-Reflection-Introduction)
