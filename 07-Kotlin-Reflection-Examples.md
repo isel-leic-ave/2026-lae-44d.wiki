@@ -1,4 +1,4 @@
-# Reflection (parte II)
+# Kotlin Reflection
 
 ## Kotlin Reflection: Exemplo Logger
 
@@ -59,10 +59,10 @@
             - `KClassifier` é o tipo base de `KClass`.
 - `KParameter`: representa um parâmetro passado a uma função.
     - Algumas propriedades:
-        - `name`: nome do parâmetro que é declarado no código-fonte.
+        - `name`: nome do parâmetro declarado no código-fonte.
         - `kind`: categoria a qual o parâmetro pertence, como uma instância (INSTANCE) ou um valor (VALUE).
             - Há também a categoria _extension receiver_ (EXTENSION_RECEIVER)
         - `type`: tipo do parâmetro no sistema de tipos da linguagem.
-- Exemplo que mostra tais propriedades: [week05/logger-basic/kparameters-demo/SampleKParameter.kt](week05/logger-basic/kparameters-demo/SampleKParameter.kt)
+- Exemplo que mostra tais propriedades: [week05/kparameters-demo/SampleKParameter.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week05/kparameters-demo/SampleKParameter.kt)
   - Compilar: `kotlinc -cp . SampleKParameter.kt`
   - Executar: `kotlin SampleKParameterKt`
