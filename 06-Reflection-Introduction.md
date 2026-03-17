@@ -38,6 +38,7 @@
     - `declaredMembers` - igual a `members` mas retorna apenas _callables_ declaradas na classe (não inclui superclasses).
     - `declaredMemberProperties` - igual a `declaredMembers` mas retorna apenas _callables_ de propriedades.
     - `declaredMemberFunctions` - igual  `declaredMembers` mas retorna apenas _callables_ de funções.
+    - `constructors` - coleção de `KFunction<T>` referente aos construtores.
 - Algumas **funções** de `KClass`:
     - `Kclass<T>.createInstance(): T` - cria uma instância da classe chamando o construtor sem parâmetros ou com todos os parâmetros com valor por omissão.
     - `isSubclassOf(base): Boolean` - retorna verdadeiro se a classe é a mesma ou é uma subclasse de _base_.
@@ -62,6 +63,3 @@
     - Este exemplo contém demonstrações de uso da API Reflect de Kotlin.
     - Compilação: `kotlinc -cp . SampleKclass.kt`
     - Execução: `kotlin SampleKclassKt`
-- Exemplo com projeto Gradle em linha de comando:
-    - [week04/reflection-gradle-samples/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week04/reflection-gradle-samples/)
-    - Este exemplo contém mais demonstrações de uso da API Reflect de Kotlin, considerando algumas exceções.
