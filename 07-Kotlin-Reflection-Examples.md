@@ -47,17 +47,16 @@
 - Exemplo está disponível em [week05/logger-basic/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week05/logger-basic/)
     - Este exemplo é um subprojeto Gradle com alguns testes de unidade predefinidos.
 
-### KFunction e KParameter
+### KCallable e KParameter
 
-- `KFunction`: representa uma função.
-    - Algumas propriedades:
-        - `name`: nome da função.
+- `KCallable`: representa um membro "chamável", como função ou propriedade.
+    - Algumas propriedades (da classe base `KCallable`):
+        - `name`: nome do _callable_.
         - `parameters: List<KParameter>`: lista de parâmetros.
-        - `instanceParameter`: retorna um parâmetro que representa a instância `this` necessária para chamar este _callable_.
         - `returnType: KType`: corresponde a informações sobre os valores retornados.
-            - `KType` possui propriedade `classifier` que indica o `KClassifier` do tipo.
+            - `KType` possui a propriedade `classifier` que retorna o `KClassifier` do tipo (_i.e._, obtém a classe correspondente ao tipo).
             - `KClassifier` é o tipo base de `KClass`.
-- `KParameter`: representa um parâmetro passado a uma função.
+- `KParameter`: representa um parâmetro passado a uma função ou a uma propriedade _getter/setter_.
     - Algumas propriedades:
         - `name`: nome do parâmetro declarado no código-fonte.
         - `kind`: categoria a qual o parâmetro pertence, como uma instância (INSTANCE) ou um valor (VALUE).
@@ -66,3 +65,4 @@
 - Exemplo que mostra tais propriedades: [week05/kparameters-demo/SampleKParameter.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week05/kparameters-demo/SampleKParameter.kt)
   - Compilar: `kotlinc -cp . SampleKParameter.kt`
   - Executar: `kotlin SampleKParameterKt`
+- Nota: em Kotlin, funções de instância (não `static`) têm sempre o primeiro argumento implícito representando o `this` (o _receiver_).
