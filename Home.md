@@ -11,3 +11,5 @@
 5. [Type System IV](https://github.com/isel-leic-ave/2026-lae-44d/wiki/05-Type-System-IV)
 6. [Introduction to Reflection and Kotlin Reflection](https://github.com/isel-leic-ave/2026-lae-44d/wiki/06-Reflection-Introduction)
 7. [Kotlin Reflection with Examples](https://github.com/isel-leic-ave/2026-lae-44d/wiki/07-Kotlin-Reflection-Examples)
+8. [Java Reflection with Examples](https://github.com/isel-leic-ave/2026-lae-44d/wiki/08-Java-Reflection)
+9. [Kotlin Reflection: NaiveMapper Sample](https://github.com/isel-leic-ave/2026-lae-44d/wiki/09-Kotlin-Reflection-NaiveMapper)
