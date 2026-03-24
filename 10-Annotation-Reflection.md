@@ -124,6 +124,7 @@
 ### Exemplo NaiveMapper: Implementação III
 
 - Eliminar a última restrição: as propriedades de origem e destino partilham o mesmo nome e tipo.
+  - Todos os parâmetros podem ser imutáveis agora.
 - A ideia é criar uma anotação para mapear os nomes da propriedade.
     - As propriedades `from` e `country`.
 - Por exemplo, a classe ArtirtSpotify contém a anotação `@MapProp("from")` para a propriedade `country`.
