@@ -28,10 +28,10 @@
 
 ## Objetivos Gerais do NaiveMapper
 
-- **Objetivo**: gerar uma instância da classe domínio (_destiny_) associando os valores do objeto da classe DTO (_source_) que partilham a mesma propriedade.
+- **Objetivo**: gerar uma instância da classe domínio (destino) associando os valores do objeto da classe de origem que partilham a mesma propriedade.
 - **Etapas de implementação**:
     1) Gerar a instância alvo através de um construtor da classe de destino;
-    2) Associar as propriedades relacionadas: copiar o valor da classe de origem para a instância alvo;
+    2) Associar as propriedades relacionadas: copiar os valores da instância da classe de origem para a instância da classe alvo;
     3) Retornar a instância alvo criada com os valores de origem associados.
 
 ## Implementação I
@@ -44,8 +44,8 @@
 - Através do uso de propriedades mutáveis, _i.e._ `KMutableProperty`.
 
 - Implementação disponível em [week06/naive-mapper/src/main/kotlin/NaiveMapper-v1.0.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week06/naive-mapper/src/main/kotlin/NaiveMapper-v1.0.kt)
-    - Apenas a função de teste `mapArtistSpotifyToArtistLastFm` testa a função de extensão `mapToProps`.
-    - Este teste faz o mapeamento de `ArtistSpotify` para `ArtistLastFm` (onde as propriedades são mutáveis).
+    - Apenas a função de teste `mapArtistSpotifyToArtistMutable` testa a função de extensão `mapToProps`.
+    - Este teste faz o mapeamento de `ArtistSpotify` para `ArtistMutable` (onde as propriedades são mutáveis).
 - Note o uso do `setter`: é usado para alterar o valor de uma propriedade existente e mutável.
   ```kotlin
   // ...
@@ -59,12 +59,12 @@
 ## Implementação II
 
 - Versão 2: através do uso de parâmetros construtores.
-    - Elimina as restrições 1 e 2 da Implementação I, pois agora cria-se o objeto a partir do construtor (não usa _createInstance_).
+    - Elimina as restrições 1 e 2 da Implementação I, pois agora cria-se o objeto a partir do construtor com parâmetros (não usa _createInstance_).
         - Logo, o tipo de destino pode ter construtores com parâmetros e as propriedades podem ser imutáveis.
     - Chama construtor via função _callBy_: `fun callBy(args: Map<KParameter, Any?>): R`
 - Implementa a função de extensão `fun <T : Any> Any.mapTo(dest: KClass<T>) : T`
 - `fun callBy(args: Map<KParameter, Any?>): R`
-    - chama o _callable_ (no caso, o construtor) com um mapeamento dos parâmetros para os seus valores.
+    - Chama o _callable_ (no caso, o construtor) com um mapeamento dos parâmetros (`KParameter`) para os seus valores (`Any?`).
         - No exemplo, esse mapeamento precisa ser gerado.
         - Foram usados apenas os parâmetros obrigatórios (não opcionais).
     - Exemplo de um mapeamento para as classes de exemplo (`NaiveMapperTest.pt`) do domínio _Artist_:
