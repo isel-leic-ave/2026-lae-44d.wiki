@@ -120,7 +120,6 @@
       }
   }
   ```
-  - Demonstração de reflexão de anotações disponível em: 
 
 ### Exemplo NaiveMapper: Implementação III
 
