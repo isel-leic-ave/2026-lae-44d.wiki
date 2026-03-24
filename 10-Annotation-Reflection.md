@@ -120,6 +120,7 @@
       }
   }
   ```
+  - Demonstração de reflexão de anotações disponível em: 
 
 ### Exemplo NaiveMapper: Implementação III
 
@@ -139,7 +140,7 @@
   ```
     - `it` corresponde ao objeto de origem, no caso, do tipo `ArtistSpotify`.
     - `destParam` corresponde ao **parâmetro do construtor** da classe de destino, no caso, `Artist`.
-- Implementação completa está disponível em [sample06-naivemapper-annotations](../sample07-naivemapper-recursive-and-generics)
+- Implementação completa está disponível em [week06/naive-mapper-annotations/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week06/naive-mapper-annotations/)
     - Inclui testes com JUnit agora comparando todas as propriedades.
 
 ### Alvos Use-site
@@ -160,6 +161,7 @@
 - Por omissão, a ordem de aplicação dos alvos é:
     - `param`,
     - `property`
+- Acompanha um aviso do compilador: `warning: this annotation is currently applied to the value parameter only, but in the future it will also be applied to property.`
 - No Exemplo apresentado:
     - A anotação `Color("Blue")` é aplicada à propriedade `balance` (acessível ao `memberProperties`).
     - A anotação `Color("Yellow")` é aplicada ao parâmetro do construtor (acessível ao `constructors`).
@@ -174,6 +176,6 @@
     }
   ```
     - A saída é apenas: `balance has @pt.isel.annotations.Color(label="Blue")` pois corresponde às anotações da propriedade `balance`.
-        - A anotação `Color(label="YELLOW")` corresponde ao parâmetro do construtor `balance`.
-    - Mais exemplos com a classe de exemplo `Account` e a anotação `Color` está disponível em: [sample06-naivemapper-annotations/src/test/kotlin/pt/isel/annotations](../sample06-naivemapper-annotations/src/test/kotlin/pt/isel/annotations)
+        - A anotação `Color(label="Yellow")` corresponde ao parâmetro do construtor `balance`.
+    - Mais exemplos com a classe de exemplo `Account` e a anotação `Color` estão disponíveis em: [week06/annotations-demo/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week06/annotations-demo/)
         - Com vários tipos de testes para compreender vários aspetos de anotações na API de Reflexão do Kotlin.
