@@ -60,7 +60,7 @@
 
 - Versão 2: através do uso de parâmetros construtores.
     - Elimina as restrições 1 e 2 da Implementação I, pois agora cria-se o objeto a partir do construtor com parâmetros (não usa _createInstance_).
-        - Logo, o tipo de destino pode ter construtores com parâmetros e as propriedades podem ser imutáveis.
+        - Logo, o tipo de destino pode ter construtores com parâmetros e as propriedades podem ser imutáveis (exceto pelos parâmetros com nomes diferentes).
     - Chama construtor via função _callBy_: `fun callBy(args: Map<KParameter, Any?>): R`
 - Implementa a função de extensão `fun <T : Any> Any.mapTo(dest: KClass<T>) : T`
 - `fun callBy(args: Map<KParameter, Any?>): R`
