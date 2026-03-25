@@ -93,7 +93,7 @@
   ```kotlin
   class ArtistSpotify(
       val name: String,
-      @MapProp("from") val country: String,
+      @MapProp("country") val origin: String,
       val kind: String
   )
   ```
@@ -126,9 +126,9 @@
 - Eliminar a última restrição: as propriedades de origem e destino partilham o mesmo nome e tipo.
   - Todos os parâmetros podem ser imutáveis agora.
 - A ideia é criar uma anotação para mapear os nomes da propriedade.
-    - As propriedades `from` e `country`.
-- Por exemplo, a classe ArtirtSpotify contém a anotação `@MapProp("from")` para a propriedade `country`.
-    - Ao obter esta anotação, sabe-se então que `country` é o mesmo que `from`.
+    - As propriedades `origin` e `country`.
+- Por exemplo, a classe ArtirtSpotify contém a anotação `@MapProp("country")` para a propriedade `origin`.
+    - Ao obter esta anotação, sabe-se então que `origin` é o mesmo que `country`.
 - No código do NaiveMapper, basta então substituir a verificação do nome, na Implementação II, de:
   ```kotlin
   destParam.name == it.name && destParam.type == it.returnType
@@ -142,6 +142,7 @@
     - `destParam` corresponde ao **parâmetro do construtor** da classe de destino, no caso, `Artist`.
 - Implementação completa está disponível em [week06/naive-mapper-annotations/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week06/naive-mapper-annotations/)
     - Inclui testes com JUnit agora comparando todas as propriedades.
+    - Note que agora a classe de destino `Artist` tem todos os parâmetros obrigatórios (sem inicialização).
 
 ### Alvos Use-site
 
