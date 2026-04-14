@@ -2,11 +2,11 @@
 
 ## NaiveMapper: Implementação III
 
-- Desde o exemplo em [week06/naivemapper](../../week02/sample05-naivemapper), há uma versão do `NaiveMapper` que define uma classe.
+- Desde o exemplo em [week06/naive-mapper/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week06/naive-mapper/), há uma versão do `NaiveMapper` que define uma classe.
     - Trata-se de uma implementação de uma classe chamada `NaiveMapper` com a função `mapFrom` para realizar o mapeamento.
     - A funcionalidade de mapeamento desta classe é igual a da função `mapTo()` referente à segunda versão do `NaiveMapper`
         - mas através do método `mapFrom` de uma instância da classe `NaiveMapper`.
-- O código a seguir, presente em [week06/naivemapper-annotations](../../week03/sample06-naivemapper-annotations), mostra tal implementação já com a funcionalidade das _Annotations_:
+- O código a seguir, presente em [week06/naive-mapper-annotations/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week06/naive-mapper-annotations/), mostra tal implementação já com a funcionalidade das _Annotations_:
     ```kotlin
     class NaiveMapper<T : Any>(val srcType: KClass<*>, val destType:KClass<T>) {
         private val destCtor = destType
