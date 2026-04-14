@@ -15,3 +15,5 @@
 9. [Kotlin Reflection: NaiveMapper Sample](https://github.com/isel-leic-ave/2026-lae-44d/wiki/09-Kotlin-Reflection-NaiveMapper)
 10. [Annotations and Kotlin Reflection](https://github.com/isel-leic-ave/2026-lae-44d/wiki/10-Annotation-Reflection)
 11. [Reflection: Non-primitive Types and Generics](https://github.com/isel-leic-ave/2026-lae-44d/wiki/11-Reflection-Non-Primitives-and-Generics)
+12. [Microbenchmarking](https://github.com/isel-leic-ave/2026-lae-44d/wiki/12-Microbenchmarking)
+13. [Microbenchmarking: Naive Mapper](https://github.com/isel-leic-ave/2026-lae-44d/wiki/13-Microbenchmarking-NaiveMapper)
