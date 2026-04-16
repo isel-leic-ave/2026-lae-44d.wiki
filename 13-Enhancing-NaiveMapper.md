@@ -1,23 +1,22 @@
 # Melhoria de Desempenho do Naive Mapper e Microbenchmarking
 
-## Benchmark: Naive Mapper
+## Melhorias do Naive Mapper
 
-- Comparação do _benchmark_ de 3 soluções:
-  1) `fun <T : Any> Any.mapTo(dest: KClass<T>) : T`: função de extensão de `Any`, para mapear um objeto origem _src_ para o destino _dest_.
-     - Problema de desempenho: 
-  2) função `mapFrom(src: Any) : T` de uma classe `NaiveMapper`: para cada instância do `NaiveMapper`, selecionam-se os construtores e geram-se os argumentos para o `callBy()`.
-     - `callBy()` é responsável por gerar o objeto de destino, o que é feito recursivamente.
-     - -
-  3) melhoramentos da função `mapFrom(src: Any) : T` de `NaiveMapperEnhanced`:
-     1) Uso de preprocessamento para gerar funções de `parser` específicas para cada tipo.
-        - Substitui a função `parser` anterior.
-     2) Usa uma **fábrica** (_cache_) de instâncias `NaiveMapperEnhanced`.
-        - Esta fábrica armazena os componentes num _map_ que mapeia um par `(src, dest)` para uma instância `NaiveMapperEnhanced`.
-        - Isto evita que os construtores e argumentos para o `callBy()` sejam recalculados.
+- Algumas melhorias já foram realizadas nas versões anteriores da classe `NaiveMapper`, como:
+  - Preprocessamento dos construtores de destino numa propriedade da classe (no código, `destCtor`);
+  - Preprocessamento do mapeamento entre parâmetros construtores e propriedades numa propriedade da classe (no código, `args`).
+  - Estes preprocessamentos evitam o recálculo destas variáveis dentro das funções.
+- Novas melhorias da função `mapFrom(src: Any) : T` de `NaiveMapperEnhanced`:
+       1) Uso de preprocessamento para gerar **funções de mapeamento específicas** para cada tipo.
+          - Substitui a função `parser` anterior do `NaiveMapper`.
+          - Esta tem a melhoria de desempenho mais representativa.
+       2) Usa uma **fábrica de instâncias** `NaiveMapperEnhanced`.
+          - Esta fábrica (_cache_) armazena os componentes num _map_ que mapeia um par `(src, dest)` para uma instância `NaiveMapperEnhanced`.
+          - Isto evita que os construtores e argumentos para o `callBy()` sejam recalculados.
 
 ### Melhoria do Naive Mapper: Geração de Funções de Parser Específicas
 
-- Há um `data class` para representar as informações de uma propriedade:
+- Ter um `data class` para representar as informações de uma propriedade:
 ```kotlin
 data class PropInfo(
     val srcProp: KProperty<*>,
@@ -36,35 +35,51 @@ data class PropInfo(
     }
 ```
 
-- Função de construção do _parser_ específico de uma propriedade:
-  - É similar à função `parser` anterior, mas retorna uma função de parser específica para os tipos do argumento.
+- Função de construção do mapeamento específico de uma propriedade:
+  - É similar à função `parser` anterior, mas agora retorna uma função de mapeamento específica para os tipos do argumento.
 ```kotlin
     private fun buildParseProp(propType: KType, paramType: KType): (Any?) -> Any? {
-        // Trivial case: the value is the value
-        if (propType == paramType) {
+        val propKlass = propType.classifier as KClass<*>
+        val paramKlass = paramType.classifier as KClass<*>
+    
+        // Primitive or String case
+        if(propKlass.java.isPrimitive || paramKlass == String::class) {
             return { propValue -> propValue }
         }
         // List case:
-        val propKlass = propType.classifier as KClass<*>
-        val paramKlass = paramType.classifier as KClass<*>
         if (propKlass == List::class && paramKlass == List::class) {
             val propElemKlass = propType.arguments[0].type!!.classifier as KClass<*>
             val paramElemKlass = paramType.arguments[0].type!!.classifier as KClass<*>
             val mapper = mapper(propElemKlass, paramElemKlass)
             return { propValue ->
                 (propValue as List<*>).map {
-                    if(it == null) it else mapper.mapFrom(it)
+                    it?.let { mapper.mapFrom(it) }
+                    //if(it == null) null else mapper.mapFrom(it) // The same
                 }
             }
         }
         // Reference case:
         val mapper = mapper(propKlass, paramKlass)
-        return { propValue -> if(propValue == null) null else mapper.mapFrom(propValue) }
+        return { propValue -> propValue?.let { mapper.mapFrom(it) } }
+        //return { propValue -> if(propValue == null) null else mapper.mapFrom(propValue) } // The same
         // TODO: Other cases (e.g., Array, Maps, Enum) need to be implemented
     }
 ```
 
-- 
+#### Novo Funcionamento do `mapFrom()`
+
+- Uso da lista `propInfoList` para criar os argumentos do `callby` sobre o `src`.
+    - Esta lista deve ser percorrida para gerar o _Map_ para todos os parâmetros construtores da classe de destino.
+
+```kotlin
+fun mapFrom(src: Any) : T {
+    val arguments: Map<KParameter, Any?> = propInfoList.associate {
+        val propValue = it.srcProp.call(src)
+        it.destParam to it.mapPropValue(propValue)
+    }
+    return destCtor.callBy(arguments)
+}
+```
 
 ### Melhoria do Naive Mapper: Fábrica de `NaiveMapper`
 
@@ -91,19 +106,17 @@ class NaiveMapperEnhanced<T : Any> private constructor(val srcType: KClass<*>, v
   - Ela **obtém ou insere** uma instância `NaiveMapperEnhanced` de/para um par `(src, dest)`.
   - Note que a classe `NaiveMapperEnhanced` não deve permitir a criação de instâncias externamente, sendo o **construtor privado**.
 
-### Novo Funcionamento do `mapFrom()`
 
-- Uso da lista `propInfoList` para criar os argumentos do `callby` sobre o `src`.
+## Microbenchmarking Comparativo
 
-```kotlin
-fun mapFrom(src: Any) : T {
-    val arguments: Map<KParameter, Any?> = propInfoList.associate {
-        val propValue = it.srcProp.call(src)
-        it.destParam to it.mapPropValue(propValue)
-    }
-    return destCtor.callBy(arguments)
-}
-```
+- Comparação dos _benchmarks_ de 3 soluções:
+    1) `fun <T : Any> Any.mapTo(dest: KClass<T>) : T`: função de extensão de `Any`, para mapear um objeto origem _src_ para o destino _dest_.
+        - Problema de desempenho:
+    2) função `mapFrom(src: Any) : T` de uma classe `NaiveMapper`: para cada instância do `NaiveMapper`, selecionam-se os construtores e geram-se os argumentos para o `callBy()`.
+        - `callBy()` é responsável por gerar o objeto de destino, o que é feito recursivamente.
+    3) M da função `mapFrom(src: Any) : T` de `NaiveMapperEnhanced`:
+       1) Uso de preprocessamento para gerar funções de mapeamento específicas para cada tipo.
+       2) Usa uma **fábrica** (_cache_) de instâncias `NaiveMapperEnhanced`.
 
 ### Ficheiro de Benchmark das 3 Soluções
 
@@ -123,28 +136,31 @@ open class NaiveMapperBenchmark {
     val mapperEnhanced = NaiveMapperEnhanced.mapper(ArtistSpotify::class, Artist::class)
 
     @Benchmark
-    fun mapArtistSpotifyToArtistMapTo() {
+    fun mapArtistSpotifyToArtistMapTo(blackhole: Blackhole) {
         val dest = source.mapTo(Artist::class)
+        blackhole.consume(dest)
     }
     @Benchmark
-    fun mapArtistSpotifyToArtistNaiveMapper() {
+    fun mapArtistSpotifyToArtistNaiveMapper(blackhole: Blackhole) {
         val dest: Artist = mapper.mapFrom(source)
+        blackhole.consume(dest)
     }
     @Benchmark
-    fun mapArtistSpotifyToArtistNaiveMapperEnhanced() {
+    fun mapArtistSpotifyToArtistNaiveMapperEnhanced(blackhole: Blackhole) {
         val dest: Artist = mapperEnhanced.mapFrom(source)
+        blackhole.consume(dest)
     }
 }
 ```
 
 - Note que apenas as funções de mapeamento são medidas.
   - Os objetos iniciais são instanciados externamente aos _benchmarks_.
-- O código dos _benchmarks_ está disponível em [week07/sample18-naivemapper-jmh/]().
-- Compilação dos _benchmarks_ no terminal (a partir de `week07/sample18-naivemapper-jmh/`):
+- O código dos _benchmarks_ está disponível em [week09/naive-mapper-bench/](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week09/naive-mapper-bench/).
+- Compilação dos _benchmarks_ no terminal (a partir de `week09/naive-mapper-bench/`):
 ```bash
 ../../gradlew :week09:naive-mapper-bench:clean :week09:naive-mapper-bench:jmhJar
 ```
-- Execução dos _benchmarks_ em linha de comando (a partir de `week07/sample18-naivemapper-jmh/`):
+- Execução dos _benchmarks_ em linha de comando (a partir de `week09/naive-mapper-bench/`):
 ```bash
 java -jar build/libs/sample18-naivemapper-jmh-jmh.jar -f 1 -i 10 -r 2 -wi 4 -w 1
 ```
@@ -159,5 +175,5 @@ NaiveMapperBenchmark.mapArtistSpotifyToArtistNaiveMapperEnhanced  avgt   10   12
   - `mapArtistSpotifyToArtistMapTo` é a primeira solução completa utilizando a função de extensão `mapTo()`.
   - `mapArtistSpotifyToArtistNaiveMapper` é a segunda solução completa utilizando a função `mapFrom()` da classe `NaiveMapper`.
   - `mapArtistSpotifyToArtistNaiveMapperEnhanced` é a última solução completa utilizando a função `mapFrom()` da classe `NaiveMapperEnhanced`.
-    - Esta versão foi de aproximadamente 50 vezes mais rápida que a solução `NaiveMapper` 
+    - Esta versão foi de aproximadamente 50 vezes mais rápida que a solução `NaiveMapper`,
     - e aproximadamente 60 vezes mais rápida que a solução `mapTo()` para o exemplo testado.
