@@ -123,7 +123,7 @@ fun main() {
 | Área de Método                   | Metadados               | Informações da classe, superclasse (`Any`), e a lista de métodos disponíveis (classe e supertipos), modificadores.            |
 |                                  | Campos (_Fields_)       | Definições de tipo: `isOn` é Boolean, `powerWatts` é Int, etc.                                                                |
 |                                  | Variáveis Estáticas     | `totalConsumptionWatts`                                                                                                       |
-|                                  | _Runtime Constant Pool_ | a string `"Eco-Friendly"`, literais como `100.0`, e nomes de métodos, campos e classes usadas no método.                      |
+|                                  | _Runtime Constant Pool_ | `OPERANTION_MODE`, a string `"Eco-Friendly"`, literais como `100.0`, e nomes de métodos, campos e classes usadas no método.   |
 |                                  | Bytecode                | As instruções compiladas de `on(nivel: Int)` em bytecode.                                                                     |
 | Pilha de Método Nativo           | Código Nativo           | O estado da thread enquanto executa `System.currentTimeMillis()`, que faz uma chamada direta ao relógio do Sistema Operativo. |
 
@@ -151,6 +151,6 @@ fun main() {
 2. O bytecode é verificado, preparado e resolvido.
 3. A JVM executa o bytecode usando o interpretador ou o compilador JIT.
    - É neste momento que todas (ou a maioria) as áreas de dados apresentadas são utilizadas.
-4. O _Garbage Collector_ gerencia a memória do _Heap_ enquanto o programa corre.
+4. O _Garbage Collector_ gere a memória do _Heap_ enquanto o programa corre.
 5. O JNI permite a interação com código nativo, se necessário.
 
