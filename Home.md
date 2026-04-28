@@ -19,3 +19,4 @@
 13. [Enhancing Naive Mapper and Microbenchmarking](https://github.com/isel-leic-ave/2026-lae-44d/wiki/13-Enhancing-NaiveMapper)
 14. [Bytecode: JVM Architecture](https://github.com/isel-leic-ave/2026-lae-44d/wiki/14-Bytecode-JVM)
 15. [Bytecode: Evaluation Stack](https://github.com/isel-leic-ave/2026-lae-44d/wiki/15.Bytecode-Evaluation-Stack)
+16. [Metaprogramming](https://github.com/isel-leic-ave/2026-lae-44d/wiki/16-Metaprogramming)
