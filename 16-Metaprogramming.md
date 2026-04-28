@@ -187,8 +187,8 @@ val kClassBar = Unit::class.java.classLoader
            2: ireturn
   }
   ```
-- Exemplo está disponível em no ficheiro [GenBar.kt](../sample22-class-file/src/main/kotlin/pt/isel/GenBar.kt)
-    - Exemplo de uso da classe: [AppDemoClassFileApi.kt](../sample22-class-file/src/main/kotlin/pt/isel/AppDemoClassFileApi.kt)
+- Classe que implementa um gerador da classe `Bar` utilizando Class-file API está disponível em: [GenBar.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/main/kotlin/pt/isel/GenBar.kt)
+    - Exemplo de uso da classe (primeiro teste): [ClassFileSamplesTester.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/test/kotlin/pt/isel/ClassFileSamplesTester.kt)
 
 ### Exemplo 2: Classe Counter
 
@@ -196,8 +196,9 @@ val kClassBar = Unit::class.java.classLoader
 - Neste exemplo, é usada a interface `Sum.kt` para:
     - servir como base de uma classe _baseline_ (`CouterBaseline`),
     - e como _casting_ no uso de um objeto do tipo `Counter`.
--
-- Saída de `javap -p -v build/classes/java/main/pt/isel/CouterBaseline.class`
+    - O casting permite usar um objeto do tipo `Counter` sem uso de reflexão (_e.g._, usar o método `call` como foi feito com a classe `Bar`).
+- Saída de `javap -p -v build/classes/java/main/pt/isel/CouterBaseline.class`:
+  - Compilada a partir do fonte em: [CounterBaseline.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/main/java/pt/isel/CounterBaseline.java) 
 ```text
 {
   private final int nr;
@@ -242,5 +243,5 @@ val kClassBar = Unit::class.java.classLoader
             0       7     1 other   I
 }
 ```
-- Exemplo está disponível em no ficheiro [GenCounter.kt](../sample22-class-file/src/main/kotlin/pt/isel/GenCounter.kt)
-    - Exemplo de uso da classe: [AppDemoClassFileApi.kt](../sample22-class-file/src/main/kotlin/pt/isel/AppDemoClassFileApi.kt)
+- Classe que implementa um gerador de `Counter` utilizando Class-file API está disponível em: [GenCounter.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/main/kotlin/pt/isel/GenCounter.kt)
+    - Exemplo de uso da classe (segundo teste): [ClassFileSamplesTester.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/test/kotlin/pt/isel/ClassFileSamplesTester.kt)
