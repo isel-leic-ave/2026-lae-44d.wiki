@@ -189,7 +189,7 @@ val kClassBar = Unit::class.java.classLoader
            2: ireturn
   }
   ```
-- Classe que implementa um gerador da classe `Bar` utilizando Class-file API está disponível em: [GenBar.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/main/kotlin/pt/isel/GenBar.kt)
+- Classe que implementa um gerador da classe `Bar` utilizando Class-file API está disponível em: [BarGen.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/main/kotlin/pt/isel/BarGen.kt)
     - Exemplo de uso da classe (primeiro teste): [ClassFileSamplesTester.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/test/kotlin/pt/isel/ClassFileSamplesTester.kt)
 
 ### Exemplo 2: Classe Counter
