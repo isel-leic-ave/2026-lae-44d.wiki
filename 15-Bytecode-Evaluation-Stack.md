@@ -287,7 +287,7 @@ public static final void testNewAccount();
        0: new           #8     // class Account (Reserva espaço de instância no Heap)
        3: dup                  // Duplica a referência; um para o init, outro para a variável local
        4: invokespecial #12    // Method Account."<init>":()V (Chama o construtor)
-       7: astore_0             // Guarda a referência na variável local 'account1' (slot 1)
+       7: astore_0             // Guarda a referência na variável local 'account1' (slot 0)
        8: return               // Encerra o método e limpa o Frame da Pilha
 ```
 
@@ -316,7 +316,7 @@ Code:
 5: iload_1          // Empilha o parâmetro 'value' (slot 1)
 6: iadd             // Soma os dois valores no topo da Pilha
 7: putfield     #12 // Field balance:I (Escreve o resultado no Heap no objeto 'this')
-10: return          // // Encerra o método e limpa o Frame da Pilha
+10: return          // Encerra o método e limpa o Frame da Pilha
 ```
 
 - Exemplo disponível em: [week10/code-for-bytecode-samples/TestAccount.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week10/code-for-bytecode-samples/TestAccount.kt)
@@ -342,8 +342,8 @@ private final void addTotal();
     Code:
        0: getstatic     #25     // Field total:I (Copia o valor 'total' da Área de Método para a Pilha)
        3: iconst_1              // Empilha o número 1 (constante).
-       4: iadd                  // Soma os dois valores no topo da Pilha.
-       5: putstatic     #25     // Field total:I (Grava o resultado de volta na Área de Método)
+       4: iadd                  // Desempilha os dois valores no topo da Pilha, soma-os e empilha o resultado.
+       5: putstatic     #25     // Field total:I (Desempilha e grava o resultado de volta na Área de Método)
        8: return                // Encerra o método e limpa o Frame da Pilha. 
 ```
 

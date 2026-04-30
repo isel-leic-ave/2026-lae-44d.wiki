@@ -101,7 +101,7 @@ val bytes = ClassFile.of().build(/*...*/) { clb: ClassBuilder ->
 
 ```kotlin
 // Create the output directory if it does not exist
-val outputFile = File(resourcePath, "isel/pt/Bar.class")
+val outputFile = File(resourcePath, "pt/isel/Bar.class")
 outputFile.parentFile.mkdirs()
 
 // Save the bytes to the file system
@@ -138,7 +138,7 @@ val kClassBar = Unit::class.java.classLoader
 
 - Pacote [`java.lang.classfile`](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/classfile/ClassFile.html)
   - Classe `Classfile` (_e.g._, j`ava.lang.classfile.Classfile.ACC_FINAL` e `java.lang.classfile.Classfile.ACC_PRIVATE`)
-- Constantes que começam com ACC: modificadores de acesso.
+- Constantes que começam com ACC: modificadores.
     - _e.g._, `ACC_PUBLIC`, `ACC_FINAL`.
 
 ### Descritores de Constantes
@@ -146,16 +146,18 @@ val kClassBar = Unit::class.java.classLoader
 - Pacote [`java.lang.constant.ConstantDescs`](https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/lang/constant/ConstantDescs.html).
     - Constantes que começam como CD: descritores de tipos ou classes.
         - _e.g._, `CD_Object` (`java.lang.Object`), `CD_int` (primitivo `int` em Java).
-    - `MTD_void`: descritor para um método sem parâmetros que retorna void (`()V`).
     - `INIT_NAME`: nome especial do método construtor `<init>`.
 
 - Quando um descritor de tipo não está disponível entre a constantes, podemos utilizar:
     - `ClassDesc.of()`: gera descritor de um tipo.
         - _e.g._, `ClassDesc.of("pt.isel.Bar")` gera o descritor `Lpt/isel/Bar;` que representa a classe `Bar`.
-    - `MethodTypeDesc.of()`: gera descritor de um método.
-        - 1.º parâmetro: um `ClassDesc` que representa o descritor do tipo de retorno do método.
-        - 2.º parâmetro: um `varargs ClassDesc` que representam os múltiplos descritores de tipo dos parâmetros do método.
-        - _e.g._, `MethodTypeDesc.of(CD_int)` gera um descritor de um método sem parâmetros que retorna um `int`.
+- **Descritor de método**:
+  - Descritor corresponde aos parâmetros: argumentos e retorno.
+  - `MethodTypeDesc.of()`: gera descritor de um método.
+      - 1.º parâmetro: um `ClassDesc` que representa o descritor do **tipo de retorno** do método.
+      - 2.º parâmetro: um `varargs ClassDesc` que representam os múltiplos descritores de **tipo dos argumentos** do método.
+  - _e.g._, `MethodTypeDesc.of(CD_int, CD_String, CD_float)` gera um descritor de um método com dois argumentos, `String` e `float`, e retorna um `int`.
+  - `MTD_void`: descritor para um método sem parâmetros que retorna void (`()V`).
 
 ### Exemplo 1 (muito simples): Classe Bar
 
@@ -196,7 +198,7 @@ val kClassBar = Unit::class.java.classLoader
 - Neste exemplo, é usada a interface `Sum.kt` para:
     - servir como base de uma classe _baseline_ (`CouterBaseline`),
     - e como _casting_ no uso de um objeto do tipo `Counter`.
-    - O casting permite usar um objeto do tipo `Counter` sem uso de reflexão (_e.g._, usar o método `call` como foi feito com a classe `Bar`).
+    - O casting permite usar um objeto do tipo `Sum` sem uso de reflexão (_e.g._, usar o método `call` como foi feito com a classe `Bar`).
 - Saída de `javap -p -v build/classes/java/main/pt/isel/CouterBaseline.class`:
   - Compilada a partir do fonte em: [CounterBaseline.java](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/main/java/pt/isel/CounterBaseline.java) 
 ```text
