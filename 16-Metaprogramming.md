@@ -245,5 +245,5 @@ val kClassBar = Unit::class.java.classLoader
             0       7     1 other   I
 }
 ```
-- Classe que implementa um gerador de `Counter` utilizando Class-file API está disponível em: [GenCounter.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/main/kotlin/pt/isel/GenCounter.kt)
+- Classe que implementa um gerador de `Counter` utilizando Class-file API está disponível em: [CounterGen.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/main/kotlin/pt/isel/CounterGen.kt)
     - Exemplo de uso da classe (segundo teste): [ClassFileSamplesTester.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/classfile-simple-sample/src/test/kotlin/pt/isel/ClassFileSamplesTester.kt)
