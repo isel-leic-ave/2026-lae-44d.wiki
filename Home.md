@@ -20,3 +20,5 @@
 14. [Bytecode: JVM Architecture](https://github.com/isel-leic-ave/2026-lae-44d/wiki/14-Bytecode-JVM)
 15. [Bytecode: Evaluation Stack](https://github.com/isel-leic-ave/2026-lae-44d/wiki/15-Bytecode-Evaluation-Stack)
 16. [Metaprogramming](https://github.com/isel-leic-ave/2026-lae-44d/wiki/16-Metaprogramming)
+17. [Metaprogramming: Dynamic Mapper](https://github.com/isel-leic-ave/2026-lae-44d/wiki/17-Metaprogramming-DynamicMapper)
+18. [Metaprogramming: Dynamic Mapper with Reference Types](https://github.com/isel-leic-ave/2026-lae-44d/wiki/18-Metaprogramming-DynamicMapper-with-Reference-Type)
