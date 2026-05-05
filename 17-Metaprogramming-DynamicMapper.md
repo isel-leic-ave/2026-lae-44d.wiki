@@ -1,4 +1,4 @@
-# Metaprogramação: Naive Mapper
+# Metaprogramação: Dynamic Mapper
 
 ## Naive Mapper Dinâmico
 
@@ -44,7 +44,7 @@ interface Mapper<in T, out R> {
      2) Ver os metadados e bytecode do _baseline_ com `javap -v -p`;
      3) Analisar o que é específico por classe: _e.g._, os parâmetros de construção do objeto a ser mapeado;
      4) Copiar os metadados e bytecode do _baseline_ para a construção do _class-file_ utilizando Class-file API e reflexão para tornar a geração do código generalizada.
-- O código está disponível em: [DynamicMapper.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main//week11/dynamic-mapper-without-reference-type/src/main/kotlin/pt/isel/DynamicMapper.kt)
+- O código está disponível em: [DynamicMapperSimple.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week11/dynamic-mapper-without-reference-type/src/main/kotlin/pt/isel/DynamicMapperSimple.kt)
 
 ### Detalhes da Geração do _class-file_
 
@@ -64,7 +64,7 @@ public class ArtistSpotify2ArtistBaseline implements Mapper<ArtistSpotify, Artis
 
 - A seguir, analisar o **bytecode** da classe `ArtistSpotify2ArtistBaseline` (precisa ser compilado antes).
     - Pode ser compilado através do teste `genBytecodeJavaBaselines` no ficheiro [DynamicMapperTest.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main//week11/dynamic-mapper-without-reference-type/src/test/kotlin/pt/isel/DynamicMapperTest.kt).
-    - No projeto do Intellij, os _.class_ encontram-se em `week11/dynamic-mapper-without-reference-type/build/classes/java/test`.
+    - No projeto, os ficheiros _.class_ encontram-se em `week11/dynamic-mapper-without-reference-type/build/classes/java/test`.
     - Comando `javap` no terminal: `javap -v -p ArtistSpotify2ArtistBaseline.class`
 - Imitar a criação da classe e dos seus métodos utilizando a API Class-File na função `buildMapperByteArray`.
     - `public ArtistSpotify2ArtistBaseline();`
