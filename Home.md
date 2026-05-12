@@ -22,3 +22,5 @@
 16. [Metaprogramming](https://github.com/isel-leic-ave/2026-lae-44d/wiki/16-Metaprogramming)
 17. [Metaprogramming: Dynamic Mapper](https://github.com/isel-leic-ave/2026-lae-44d/wiki/17-Metaprogramming-DynamicMapper)
 18. [Metaprogramming: Dynamic Mapper with Reference Types](https://github.com/isel-leic-ave/2026-lae-44d/wiki/18-Metaprogramming-DynamicMapper-with-Reference-Type)
+19. [Sequences](https://github.com/isel-leic-ave/2026-lae-44d/wiki/19-Sequences)
+20. [Sequence Generators](https://github.com/isel-leic-ave/2026-lae-44d/wiki/20-Sequence-Generators)
