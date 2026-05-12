@@ -188,5 +188,5 @@
 
 - Em Java, há suporte para a abordagem _lazy_ através do pacote `java.util.stream` através da sua interface principal `Stream`.
     - Uma `Collection` pode ser convertida para `Stream` através do método `stream()`.
-- Mesmo exemplo com `Stream` em Java (em TestLazy.kt):
+- Mesmo exemplo com `Stream` em Java (em [TestLazy.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week12/sequences/src/test/kotlin/pt/isel/TestLazy.kt)):
     - Teste 3: `select top 5 temperatures in Sidney with pipeline lazy in Java (Stream)`
