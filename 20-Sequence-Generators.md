@@ -142,7 +142,7 @@
         - A cada 1 segundo.
         - Isto é, a sequência é gerada sob demanda.
         - O primeiro `yield()` está associado ao primeiro `next()`, o segundo `yield()` ao segundo `next()`, e assim sucessivamente.
-    - Este exemplo está disponível em: [AppSuspendDemo.kt](../sample26-generator-sequences/src/main/kotlin/AppSuspendDemo.kt)
+    - Este exemplo está disponível em: [AppSequenceYieldSuspendDemo.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week13/sequence-suspend/src/main/kotlin/AppSequenceYieldSuspendDemo.kt)
 - Exemplo finito:
     ```kotlin
   	val suits = listOf("♠", "♥", "♦", "♣")
