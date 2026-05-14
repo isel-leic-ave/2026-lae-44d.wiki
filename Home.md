@@ -24,3 +24,4 @@
 18. [Metaprogramming: Dynamic Mapper with Reference Types](https://github.com/isel-leic-ave/2026-lae-44d/wiki/18-Metaprogramming-DynamicMapper-with-Reference-Type)
 19. [Sequences](https://github.com/isel-leic-ave/2026-lae-44d/wiki/19-Sequences)
 20. [Sequence Generators](https://github.com/isel-leic-ave/2026-lae-44d/wiki/20-Sequence-Generators)
+21. [Sequences and Suspend Functions](https://github.com/isel-leic-ave/2026-lae-44d/wiki/21-Suspend-Functions)
