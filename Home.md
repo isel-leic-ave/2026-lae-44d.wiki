@@ -25,3 +25,6 @@
 19. [Sequences](https://github.com/isel-leic-ave/2026-lae-44d/wiki/19-Sequences)
 20. [Sequence Generators](https://github.com/isel-leic-ave/2026-lae-44d/wiki/20-Sequence-Generators)
 21. [Sequences and Suspend Functions](https://github.com/isel-leic-ave/2026-lae-44d/wiki/21-Suspend-Functions)
+22. [Garbage Collector](https://github.com/isel-leic-ave/2026-lae-44d/wiki/22-Garbage-Collector)
+23. [Cleanup Actions: Closeable](https://github.com/isel-leic-ave/2026-lae-44d/wiki/23-Cleanup-Actions-Closeable)
+24. [Cleanup Actions: Finalization and Cleaners](https://github.com/isel-leic-ave/2026-lae-44d/wiki/24-Cleanup-Actions-Cleaner)
