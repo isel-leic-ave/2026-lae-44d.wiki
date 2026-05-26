@@ -5,11 +5,14 @@
 - Soluções do tipo _try-with-resources_ não garantem 100% que o método `close` seja chamada adequadamente.
     - Programador pode esquecer de explicitamente chamar o `close`.
     - Programador pode não usar a estrutura `try-with-resources`.
-- **Recomendação**:
+- Soluções de apoio a serem apresentadas:
+  - Finalização: implementação da função `finalize()` de `java.lang.Object` (legado obsoleto).
+  - API Cleaner: alternativa eficiente e robusta ao `finalize()`.
+- **Recomendação geral**:
   - Não trocar o `try-with-resources` (função `use` em Kotlin) por um _Cleaner_.
   - Implementar mecanismo _Cleaner_ como um salva-guarda.
 
-### Mecanismo de Finalização
+## Mecanismo de Finalização
 
 - Primeira alternativa implementada na JVM.
 - Atualmente, apresenta algumas **desvantagens**.
@@ -18,7 +21,7 @@
     - A tendência é ser completamente removida no futuro.
     - Alternativa a seu uso: **Cleaner API** (veremos a seguir).
 - A **finalização** permite que um objeto execute código após ser considerado inacessível, mas antes de a sua memória ser liberta da _heap_.
-- Tempo de vida de um objeto 'finalizável':
+- Tempo de vida de um objeto "finalizável":
     1) Objeto é criado;
     2) Objeto perde a referência;
     3) **GC adiciona objeto a uma fila de finalização** (apenas para objetos marcados como finalizado);
@@ -43,7 +46,7 @@
           - Exceções lançadas através do método `finalize` não podem ser apanhadas pela aplicação.
           - Elas estão fora do fluxo normal de execução da aplicação.
 
-### API Cleaner
+## API Cleaner
 
 - A API Cleaner oferece uma alternativa robusta ao mecanismo de finalização.
 - Por desenho, um `Cleaner` **não tem acesso ao `this`**, impedindo o problema da "ressurreição" de um objeto.
@@ -52,7 +55,7 @@
 - É **mais eficiente**: GC consegue libertar memória em 1 ou 2 ciclos.
 - Exceções são lançadas pelo thread específico do fluxo da aplicação.
 
-#### Descrição básica da API Cleaner
+### Descrição básica da API Cleaner
 
 - É necessário criar um objeto **estático** do tipo `Cleaner`.
   - Por isso, o objeto não tem acesso ao `this` da classe que quer executar a ação especial de limpeza.
@@ -67,7 +70,7 @@
 - Exemplo de uso da API Cleaner com o _TempImage_: [TempImageCleanable.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week15/finalization-and-cleaners/src/main/kotlin/TempImageCleanable.kt).
 - O teste `testing Cleanable` em [TestTempImage.kt](https://github.com/isel-leic-ave/2026-lae-44d/tree/main/week15/finalization-and-cleaners/src/test/kotlin/TestTempImage.kt) cria um objeto `TestImageCleanable` sem chamar o close.
 
-#### Funcionamento
+### Funcionamento
 
 - A execução da ação de limpeza via `Cleaner` API fundamenta-se no mecanismo de **notificação de objetos inalcançáveis** e na gestão de **Phantom References**.
 1. Registo e Monitorização
